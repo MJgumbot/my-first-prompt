@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Prompt — Build your first app with AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">My First Prompt</h1>
+      <p class="app__subtitle">From "I have an idea" to "I just built an app" — in 15 minutes.</p>
+    </header>
+
+    <div class="progress">
+      <span class="progress__label" id="progressLabel" aria-live="polite" aria-atomic="true">Step 1 of 4</span>
+      <div class="progress__dots" id="progressDots" aria-hidden="true">
+        <span class="dot dot--active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- STEP 1 — The Secret -->
+    <section class="step" id="step1" data-step="1">
+      <h2 class="step__title">The Secret</h2>
+      <p class="step__intro">
+        Here's why most people get disappointing results from AI: they ask too vaguely.
+        Look at the same idea written two ways.
+      </p>
+
+      <div class="compare">
+        <div class="compare__card compare__card--vague">
+          <h3 class="compare__heading">The vague way</h3>
+          <div class="compare__prompt compare__prompt--vague">
+            "make me a fitness app"
+          </div>
+          <ul class="annotations">
+            <li>The AI has to guess <em>everything</em> — who it's for, what it does, how it looks.</li>
+            <li>You'll get something generic that doesn't match the idea in your head.</li>
+            <li>There's no mention of features, so the AI invents ones you may not want.</li>
+            <li>No look-and-feel guidance means the design will be a coin flip.</li>
+          </ul>
+        </div>
+
+        <div class="compare__card compare__card--structured">
+          <h3 class="compare__heading">The structured way</h3>
+          <div class="compare__prompt compare__prompt--structured">
+            <strong>What it is:</strong> A simple fitness app that helps beginners build a daily workout habit.<br>
+            <strong>Who it's for:</strong> People new to exercise who want short, doable workouts at home.<br>
+            <strong>What it must do:</strong> Suggest a 10-minute workout each day, track whether you did it, and show a streak counter.<br>
+            <strong>How it should look:</strong> Clean, encouraging, big buttons, works on my phone.<br>
+            <strong>Keep it simple:</strong> No accounts, no social features, no complicated settings.
+          </div>
+          <ul class="annotations">
+            <li><em>What it is</em> gives the AI a clear target to aim at.</li>
+            <li><em>Who it's for</em> shapes the tone and complexity of everything it builds.</li>
+            <li><em>What it must do</em> defines the actual features — no guessing needed.</li>
+            <li><em>How it should look</em> sets the visual direction so it feels right.</li>
+            <li><em>Keep it simple</em> stops the AI from overcomplicating things.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="step__outro">
+        Same idea. Very different result. Now let's build <em>your</em> structured prompt.
+      </p>
+    </section>
+
+    <!-- STEP 2 — Your Turn -->
+    <section class="step step--hidden" id="step2" data-step="2">
+      <h2 class="step__title">Your Turn</h2>
+      <p class="step__intro">Answer a few friendly questions. There are no wrong answers.</p>
+
+      <form class="form" id="answersForm" autocomplete="off">
+        <div class="field">
+          <label class="field__label" for="idea">What's your app idea? (One sentence is plenty.)</label>
+          <input class="field__input" type="text" id="idea" name="idea"
+            placeholder="A app that reminds me to drink water every hour"
+            data-answer>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="audience">Who will use it?</label>
+          <input class="field__input" type="text" id="audience" name="audience"
+            placeholder="Busy people who forget to stay hydrated"
+            data-answer>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="features">What should it do? (List 2 or 3 things.)</label>
+          <textarea class="field__input field__input--area" id="features" name="features" rows="3"
+            placeholder="Send a gentle reminder every hour&#10;Let me mark off each glass&#10;Show how many I've had today"
+            data-answer></textarea>
+        </div>
+
+        <div class="field">
+          <span class="field__label">How should it feel?</span>
+          <div class="choices" id="lookFeel" role="radiogroup" aria-label="How should it feel">
+            <button type="button" class="choice" data-look="Clean and simple" role="radio" aria-checked="false">Clean and simple</button>
+            <button type="button" class="choice" data-look="Playful and colorful" role="radio" aria-checked="false">Playful and colorful</button>
+            <button type="button" class="choice" data-look="Professional and sleek" role="radio" aria-checked="false">Professional and sleek</button>
+            <button type="button" class="choice" data-look="Cozy and warm" role="radio" aria-checked="false">Cozy and warm</button>
+            <button type="button" class="choice" data-look="Bold and modern" role="radio" aria-checked="false">Bold and modern</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="keepOut">Anything to keep out? (Optional.)</label>
+          <input class="field__input" type="text" id="keepOut" name="keepOut"
+            placeholder="No sign-ups, no notifications sound"
+            data-answer>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3 — Your Prompt -->
+    <section class="step step--hidden" id="step3" data-step="3">
+      <h2 class="step__title">Your Prompt</h2>
+      <p class="step__intro">Here it is — your idea, turned into a clear prompt. Copy it and let's go build.</p>
+
+      <div class="prompt-box" id="promptBox" aria-live="polite"></div>
+
+      <div class="prompt-actions">
+        <button class="btn btn--primary btn--copy" id="copyBtn">Copy my prompt</button>
+        <span class="prompt-actions__confirm" id="copyConfirm" hidden>Copied!</span>
+      </div>
+    </section>
+
+    <!-- STEP 4 — The Moment -->
+    <section class="step step--hidden" id="step4" data-step="4">
+      <h2 class="step__title">The Moment</h2>
+      <p class="step__intro">You have your prompt. Now comes the magic part.</p>
+
+      <ol class="walkthrough">
+        <li>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> in your browser.</li>
+        <li>Sign in. A free account is completely fine.</li>
+        <li>Paste your prompt into the big text box at the bottom.</li>
+        <li>Press the send button (or hit Enter).</li>
+        <li>Watch your app appear on the right side of the screen as an artifact.</li>
+        <li>That's it. You just built your first app.</li>
+      </ol>
+
+      <div class="callout callout--expect">
+        <h3>What to expect</h3>
+        <p>It may take a few seconds. You'll see Claude thinking, then a working app will appear that you can actually click and use.</p>
+      </div>
+
+      <div class="callout callout--tip">
+        <h3>What to say next</h3>
+        <p>Ask Claude to change anything you don't like — that's how this works. "Make the buttons bigger," "Add a sound," "Change the colors." You're now having a conversation with your app.</p>
+      </div>
+
+      <div class="callout callout--reassure">
+        <h3>One important thing</h3>
+        <p>Nothing you type can break anything. If it goes weird, just start a new chat and paste your prompt again. You can't mess this up.</p>
+      </div>
+
+      <div class="celebration">
+        <h3>🎉 You just built your first app.</h3>
+        <p>That wasn't so hard, was it? You had an idea, you shaped it, and you watched it become real. Welcome to building with AI.</p>
+      </div>
+
+      <div class="restart">
+        <button class="btn btn--ghost" id="startOverBtn">Start over</button>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <button class="btn btn--ghost nav__back" id="backBtn" hidden>Back</button>
+      <button class="btn btn--primary nav__next" id="nextBtn">Next</button>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
