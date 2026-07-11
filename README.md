@@ -2,7 +2,7 @@
 
 **Build your first app with AI — even if you've never written a line of code.**
 
-👉 **Try it here:** https://YOUR-USERNAME.github.io/my-first-prompt/ *(link goes live once GitHub Pages is enabled — see below)*
+👉 **Try it here:** https://mjgumbot.github.io/my-first-prompt/ *(link goes live once GitHub Pages is enabled — see below)*
 
 ## What it does
 
